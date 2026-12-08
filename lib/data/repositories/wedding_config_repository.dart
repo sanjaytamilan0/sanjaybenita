@@ -91,6 +91,13 @@ class WeddingConfigRepository {
         iconName: 'heart',
       ),
       const LoveStoryMilestone(
+        title: 'Current Journey',
+        date: 'Counting Down to Forever',
+        description:
+            'Preparing together with joy, prayers, and excitement as we count down the days to our wedding celebration.',
+        iconName: 'heart',
+      ),
+      const LoveStoryMilestone(
         title: 'Forever Together',
         date: 'April 26, 2027',
         description:
@@ -314,6 +321,13 @@ class WeddingConfigRepository {
         date: 'அழகிய நினைவுகள்',
         description:
             'அன்பும் புன்னகையும் கலந்த இனிய உரையாடல்கள் நிறைந்த அழகிய வாழ்க்கை பயணம்.',
+        iconName: 'heart',
+      ),
+      const LoveStoryMilestone(
+        title: 'தற்போதைய பயணம்',
+        date: 'திருமணத்தை நோக்கி',
+        description:
+            'மகிழ்ச்சி, பிரார்த்தனைகள் மற்றும் உற்சாகத்துடன் எங்கள் திருமண நாளை ஆவலுடன் எதிர்நோக்கி காத்திருக்கிறோம்.',
         iconName: 'heart',
       ),
       const LoveStoryMilestone(
