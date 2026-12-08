@@ -109,8 +109,8 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
                     const SizedBox(width: 8),
                     Text(
                       widget.isTamil
-                          ? '3D அன்பின் பயணத் திரைப்படம்'
-                          : 'OUR 3D JOURNEY FILM',
+                          ? 'அன்பின் பயணத் திரைப்படம்'
+                          : 'OUR JOURNEY FILM',
                       style: GoogleFonts.cinzel(
                         fontSize: isMobile ? 14 : 18,
                         fontWeight: FontWeight.bold,
@@ -126,8 +126,8 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
                 const SizedBox(height: 6),
                 Text(
                   widget.isTamil
-                      ? 'உண்மையான அன்பும் மகிழ்ச்சியான தருணங்களும் — 3D நினைவுச் சுருள்'
-                      : 'True Love & Happy Moments — 3D Continuous Memory Reel',
+                      ? 'உண்மையான அன்பும் மகிழ்ச்சியான தருணங்களும் — நினைவுச் சுருள்'
+                      : 'True Love & Happy Moments — Continuous Memory Reel',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: isMobile ? 14 : 17,
