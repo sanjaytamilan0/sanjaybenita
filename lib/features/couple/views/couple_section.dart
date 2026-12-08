@@ -42,7 +42,7 @@ class CoupleSection extends StatelessWidget {
                       fullName: config.groomFullName,
                       title: config.groomTitle,
                       bio: config.groomBio,
-                      imageAssetPath: 'assets/images/photo_04.jpg',
+                      imageAssetPath: 'assets/images/groom.jpg',
                       imageUrl:
                           'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
                       isGroom: true,
@@ -57,7 +57,7 @@ class CoupleSection extends StatelessWidget {
                       fullName: config.brideFullName,
                       title: config.brideTitle,
                       bio: config.brideBio,
-                      imageAssetPath: 'assets/images/photo_12.jpg',
+                      imageAssetPath: 'assets/images/bride.jpg',
                       imageUrl:
                           'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
                       isGroom: false,
@@ -75,7 +75,7 @@ class CoupleSection extends StatelessWidget {
                         fullName: config.groomFullName,
                         title: config.groomTitle,
                         bio: config.groomBio,
-                        imageAssetPath: 'assets/images/photo_04.jpg',
+                        imageAssetPath: 'assets/images/groom.jpg',
                         imageUrl:
                             'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
                         isGroom: true,
@@ -92,7 +92,7 @@ class CoupleSection extends StatelessWidget {
                         fullName: config.brideFullName,
                         title: config.brideTitle,
                         bio: config.brideBio,
-                        imageAssetPath: 'assets/images/photo_12.jpg',
+                        imageAssetPath: 'assets/images/bride.jpg',
                         imageUrl:
                             'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
                         isGroom: false,
