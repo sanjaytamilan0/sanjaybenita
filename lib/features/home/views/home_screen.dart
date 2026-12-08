@@ -6,6 +6,7 @@ import 'package:sanjay_and_benita/features/couple/views/couple_section.dart';
 import 'package:sanjay_and_benita/features/love_story/views/love_story_section.dart';
 import 'package:sanjay_and_benita/features/events/views/events_section.dart';
 import 'package:sanjay_and_benita/features/gallery/views/gallery_section.dart';
+import 'package:sanjay_and_benita/features/gallery/widgets/journey_film_slider.dart';
 import 'package:sanjay_and_benita/features/contact/views/contact_location_section.dart';
 import 'package:sanjay_and_benita/features/home/widgets/invitation_preview_dialog.dart';
 import 'package:sanjay_and_benita/features/home/widgets/wedding_nav_bar.dart';
@@ -152,6 +153,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Container(
                   key: _locationKey,
                   child: ContactLocationSection(config: config),
+                ),
+                JourneyFilmSlider(
+                  items: config.gallery,
+                  isTamil: currentLang == AppLanguage.tamil,
                 ),
                 FooterSection(
                   config: config,
