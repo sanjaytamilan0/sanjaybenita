@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sanjay_and_benita/core/theme/app_colors.dart';
 import 'package:sanjay_and_benita/core/utils/url_helper.dart';
 import 'package:sanjay_and_benita/data/repositories/wedding_config_repository.dart';
 import 'package:sanjay_and_benita/features/couple/views/couple_section.dart';
@@ -24,6 +25,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final ScrollController _scrollController = ScrollController();
 
   // Global Keys for smooth scrolling navigation
@@ -101,6 +103,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final config = WeddingConfigRepository.getConfig(currentLang);
 
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: _buildMobileDrawer(config, currentLang == AppLanguage.tamil),
       body: Stack(
         children: [
           TweenAnimationBuilder<double>(
@@ -175,10 +179,96 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               onNavigate: _scrollToSection,
               onDownloadPdf: _downloadPdf,
               onShareWhatsApp: _shareWhatsApp,
+              onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildMobileDrawer(dynamic config, bool isTamil) {
+    return Drawer(
+      backgroundColor: AppColors.backgroundIvory,
+      child: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
+              decoration: BoxDecoration(
+                color: AppColors.primaryMaroon,
+                border: Border(
+                  bottom: BorderSide(color: AppColors.antiqueGold, width: 2),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${config.groomName} ❤️ ${config.brideName}',
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    config.invitationTitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.antiqueGoldLight,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            _drawerNavItem(Icons.favorite_outline, isTamil ? 'அழைப்பு' : 'Invitation', 0),
+            _drawerNavItem(Icons.people_outline, isTamil ? 'மணமக்கள்' : 'Couple', 1),
+            _drawerNavItem(Icons.auto_stories_outlined, isTamil ? 'காதல் கதை' : 'Our Story', 2),
+            _drawerNavItem(Icons.event_outlined, isTamil ? 'நிகழ்வுகள்' : 'Events', 3),
+            _drawerNavItem(Icons.photo_library_outlined, isTamil ? 'படங்கள்' : 'Gallery', 4),
+            _drawerNavItem(Icons.location_on_outlined, isTamil ? 'இடம்' : 'Venue & Contact', 5),
+            const Divider(height: 28),
+            ListTile(
+              leading: Icon(Icons.picture_as_pdf_rounded, color: AppColors.primaryMaroon),
+              title: Text(
+                isTamil ? 'அழைப்பிதழ் பதிவிறக்கு' : 'Download Invitation',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textDarkBrown,
+                ),
+              ),
+              onTap: () {
+                Navigator.of(context).pop();
+                _downloadPdf();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _drawerNavItem(IconData icon, String title, int index) {
+    return ListTile(
+      leading: Icon(icon, color: AppColors.primaryMaroon),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textDarkBrown,
+        ),
+      ),
+      onTap: () {
+        Navigator.of(context).pop();
+        _scrollToSection(index);
+      },
     );
   }
 }

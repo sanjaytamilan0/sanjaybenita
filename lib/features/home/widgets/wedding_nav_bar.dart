@@ -13,6 +13,7 @@ class WeddingNavBar extends ConsumerWidget {
   final Function(int) onNavigate;
   final VoidCallback onDownloadPdf;
   final VoidCallback onShareWhatsApp;
+  final VoidCallback? onOpenDrawer;
 
   const WeddingNavBar({
     super.key,
@@ -20,6 +21,7 @@ class WeddingNavBar extends ConsumerWidget {
     required this.onNavigate,
     required this.onDownloadPdf,
     required this.onShareWhatsApp,
+    this.onOpenDrawer,
   });
 
   @override
@@ -52,32 +54,170 @@ class WeddingNavBar extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Logo / Brand
+          // Leading Drawer Button (Mobile) + Logo / Brand
           Flexible(
-            child: InkWell(
-              onTap: () => onNavigate(0),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.favorite, color: AppColors.primaryMaroon, size: 20),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      '${config.groomName} ❤️ ${config.brideName}',
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.cinzelDecorative(
-                        fontSize: isCompact ? 14 : 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primaryMaroon,
-                      ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (isCompact && onOpenDrawer != null) ...[
+                  IconButton(
+                    onPressed: onOpenDrawer,
+                    icon: Icon(Icons.menu_rounded, color: AppColors.primaryMaroon),
+                    tooltip: isTamil ? 'பட்டியல்' : 'Menu',
+                  ),
+                  const SizedBox(width: 4),
+                ],
+                Flexible(
+                  child: InkWell(
+                    onTap: () => onNavigate(0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.favorite, color: AppColors.primaryMaroon, size: 20),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            '${config.groomName} ❤️ ${config.brideName}',
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.cinzelDecorative(
+                              fontSize: isCompact ? 14 : 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primaryMaroon,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
 
           // Actions & Navigation
+          if (isCompact)
+            PopupMenuButton<String>(
+              icon: Icon(Icons.more_vert_rounded, color: AppColors.primaryMaroon),
+              tooltip: isTamil ? 'அமைப்புகள்' : 'Settings',
+              color: AppColors.surfaceCream,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(color: AppColors.borderGold, width: 1.2),
+              ),
+              onSelected: (value) {
+                switch (value) {
+                  case 'language':
+                    ref.read(languageProvider.notifier).toggleLanguage();
+                    break;
+                  case 'theme':
+                    ThemeSelectorDialog.show(context);
+                    break;
+                  case 'music':
+                    ref.read(audioViewModelProvider.notifier).toggleMusic();
+                    break;
+                  case 'share':
+                    onShareWhatsApp();
+                    break;
+                  case 'download':
+                    onDownloadPdf();
+                    break;
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'language',
+                  child: Row(
+                    children: [
+                      Icon(Icons.language_rounded, size: 18, color: AppColors.primaryMaroon),
+                      const SizedBox(width: 10),
+                      Text(
+                        isTamil ? 'Switch to English (ENG)' : 'தமிழ் (Tamil)',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textDarkBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'theme',
+                  child: Row(
+                    children: [
+                      Icon(Icons.palette_outlined, size: 18, color: AppColors.antiqueGoldDark),
+                      const SizedBox(width: 10),
+                      Text(
+                        isTamil ? 'தீம் மாற்றுக' : 'Wedding Theme',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textDarkBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'music',
+                  child: Row(
+                    children: [
+                      Icon(
+                        audioState.isPlaying ? Icons.music_note_rounded : Icons.music_off_rounded,
+                        size: 18,
+                        color: AppColors.primaryMaroon,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        audioState.isPlaying
+                            ? (isTamil ? 'இசையை நிறுத்து' : 'Mute Music')
+                            : (isTamil ? 'இசையை இயக்கு' : 'Play Music'),
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textDarkBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'share',
+                  child: Row(
+                    children: [
+                      const Icon(Icons.share_rounded, size: 18, color: Colors.green),
+                      const SizedBox(width: 10),
+                      Text(
+                        isTamil ? 'பகிரவும் (WhatsApp)' : 'Share on WhatsApp',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textDarkBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'download',
+                  child: Row(
+                    children: [
+                      Icon(Icons.picture_as_pdf_rounded, size: 18, color: AppColors.primaryMaroon),
+                      const SizedBox(width: 10),
+                      Text(
+                        isTamil ? 'அழைப்பிதழ் பதிவிறக்கு' : 'Download Invitation',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textDarkBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            )
+          else
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
