@@ -23,7 +23,7 @@ class SanjayAndBenitaWeddingApp extends ConsumerWidget {
     final themePalette = WeddingThemeColors.fromType(themeType);
 
     return MaterialApp(
-      title: 'Sanjay ❤️ Benita | Wedding Celebration',
+      title: 'Sanjay ❤️ Benitta | Wedding Celebration',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.getTheme(themePalette),
       home: const HomeScreen(),

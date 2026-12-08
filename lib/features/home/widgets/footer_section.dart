@@ -98,7 +98,7 @@ class FooterSection extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               Text(
-                '© 2027 Sanjay & Benita Wedding Celebration. All Rights Reserved.',
+                '© 2027 Sanjay & Benitta Wedding Celebration. All Rights Reserved.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.cormorantGaramond(
                   fontSize: 13,

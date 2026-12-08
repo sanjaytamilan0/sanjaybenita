@@ -161,7 +161,7 @@ class InvitationMessageSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(24),
           ),
           child: Text(
-            '~ Sanjay & Benita ~',
+            '~ Sanjay & Benitta ~',
             style: GoogleFonts.cinzelDecorative(
               fontSize: isMobile ? 16 : 20,
               fontWeight: FontWeight.bold,

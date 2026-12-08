@@ -338,7 +338,7 @@ class _RsvpSectionState extends ConsumerState<RsvpSection> {
                           controller: _messageController,
                           maxLines: 3,
                           decoration: const InputDecoration(
-                            hintText: 'Write your blessings or special wishes for Sanjay & Benita...',
+                            hintText: 'Write your blessings or special wishes for Sanjay & Benitta...',
                           ),
                         ),
                         const SizedBox(height: 28),

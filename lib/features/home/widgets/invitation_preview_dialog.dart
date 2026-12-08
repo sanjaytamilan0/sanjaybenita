@@ -420,7 +420,7 @@ class _InvitationPreviewDialogState
                 Text(
                   isTamil
                       ? 'அன்புடன் அழைக்கும் சஞ்சய் & பெனிட்டா'
-                      : 'Warmly Invited by Sanjay & Benita',
+                      : 'Warmly Invited by Sanjay & Benitta',
                   textAlign: TextAlign.center,
                   style: isTamil
                       ? GoogleFonts.notoSerifTamil(

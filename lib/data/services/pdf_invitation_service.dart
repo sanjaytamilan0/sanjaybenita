@@ -217,7 +217,7 @@ class PdfInvitationService {
                     pw.Text(
                       hasTamil
                           ? 'அன்புடன் அழைக்கும் சஞ்சய் & பெனிட்டா'
-                          : 'Warmly Invited by Sanjay & Benita',
+                          : 'Warmly Invited by Sanjay & Benitta',
                       style: pw.TextStyle(
                         font: boldFont,
                         fontSize: 13,
@@ -237,7 +237,7 @@ class PdfInvitationService {
 
     await Printing.sharePdf(
       bytes: await pdf.save(),
-      filename: 'Sanjay_and_Benita_Wedding_Invitation.pdf',
+      filename: 'Sanjay_and_Benitta_Wedding_Invitation.pdf',
     );
   }
 }

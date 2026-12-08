@@ -17,20 +17,20 @@ class WeddingConfigRepository {
     groomFullName: 'Sanjay',
     groomTitle: 'The Groom',
     groomBio:
-        'A passionate soul with an eye for adventure and a heart anchored in love. Ready to embark on life’s most cherished journey with Benita.',
+        'A passionate soul with an eye for adventure and a heart anchored in love. Ready to embark on life’s most cherished journey with Benitta.',
     groomParents: '',
-    brideName: 'BENITA',
-    brideFullName: 'Benita',
+    brideName: 'BENITTA',
+    brideFullName: 'Benitta',
     brideTitle: 'The Bride',
     brideBio:
-        'Graceful, radiant, and full of warmth. Benita brings vibrant joy and melody into every day, finding her eternal partner in Sanjay.',
+        'Graceful, radiant, and full of warmth. Benitta brings vibrant joy and melody into every day, finding her eternal partner in Sanjay.',
     brideParents: '',
     invitationTitle: 'THE WEDDING CELEBRATION',
     invitationSubtitle: 'Two hearts, one beautiful journey, forever together.',
     invitationMessage:
         'We joyfully invite you to celebrate the beginning of our beautiful journey together.\n\nYour presence, prayers, and blessings will make our special day even more memorable.',
     familyInvitationMessage:
-        'With love and warm regards,\nSanjay & Benita',
+        'With love and warm regards,\nSanjay & Benitta',
     mainWeddingDate: DateTime(2027, 4, 26, 10, 30),
     events: [
       WeddingEvent(
@@ -133,7 +133,7 @@ class WeddingConfigRepository {
       ),
       const GalleryItem(
         id: 'g5',
-        title: 'Sanjay & Benita',
+        title: 'Sanjay & Benitta',
         caption: 'A moment of boundless joy and eternal togetherness.',
         category: 'The Couple',
         assetPath: 'assets/images/couple.jpg',
@@ -142,7 +142,7 @@ class WeddingConfigRepository {
       const GalleryItem(
         id: 'g6',
         title: 'Radiant Bride',
-        caption: 'Benita in traditional auspicious pink and golden silk.',
+        caption: 'Benitta in traditional auspicious pink and golden silk.',
         category: 'Bride',
         assetPath: 'assets/images/bride.jpg',
         fallbackGradientKey: 'deep_maroon',
@@ -171,8 +171,8 @@ class WeddingConfigRepository {
     primaryGoogleMapsUrl:
         'https://www.google.com/maps/search/?api=1&query=8CG9%2B373+Thadikkarankonam+Tamil+Nadu',
     whatsappShareMessage:
-        '✨ SANJAY ❤️ BENITA WEDDING INVITATION ✨\n\n'
-        'We cordially invite you to celebrate the joyous wedding of Sanjay and Benita!\n\n'
+        '✨ SANJAY ❤️ BENITTA WEDDING INVITATION ✨\n\n'
+        'We cordially invite you to celebrate the joyous wedding of Sanjay and Benitta!\n\n'
         '💍 Engagement: April 25, 2027 (5:30 PM)\n'
         '💒 Holy Matrimony: April 26, 2027 (10:30 AM)\n'
         '🎉 Evening Reception: April 26, 2027 (Periya Street, Kalakad)\n\n'
