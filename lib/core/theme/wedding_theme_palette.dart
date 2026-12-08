@@ -5,6 +5,7 @@ enum WeddingThemeType {
   emeraldGarden,    // Emerald Green & Gold (Regal Nature / South Indian Pattu)
   sapphirePeacock,  // Royal Peacock Blue & Rose Gold (Grand Night / Modern Royal)
   blushRoseGold,    // Rose Gold & Dusty Pink (Romantic Floral)
+  velvetLavender,   // Velvet Lavender & Champagne (Modern Regal & Bouncy)
 }
 
 class WeddingThemeColors {
@@ -118,6 +119,25 @@ class WeddingThemeColors {
     primaryGlow: Color(0x228B264E),
   );
 
+  // 5. Velvet Lavender & Champagne (Modern Regal)
+  static const WeddingThemeColors velvetLavender = WeddingThemeColors(
+    name: 'Velvet Lavender & Champagne',
+    description: 'Modern regal plum with champagne gold & dynamic motion',
+    primary: Color(0xFF4A154B),
+    secondary: Color(0xFFD4AF37),
+    secondaryLight: Color(0xFFE8CE7A),
+    secondaryDark: Color(0xFF9F7E1E),
+    background: Color(0xFFFAF6FC),
+    surface: Color(0xFFF2E8F7),
+    surfaceLight: Color(0xFFF8F2FB),
+    textDark: Color(0xFF281229),
+    textMuted: Color(0xFF5D3F61),
+    border: Color(0xFFD9BDE3),
+    accent: Color(0xFFC084FC),
+    glow: Color(0x33D4AF37),
+    primaryGlow: Color(0x224A154B),
+  );
+
   static WeddingThemeColors fromType(WeddingThemeType type) {
     switch (type) {
       case WeddingThemeType.royalMaroonGold:
@@ -128,6 +148,8 @@ class WeddingThemeColors {
         return peacockBlue;
       case WeddingThemeType.blushRoseGold:
         return blushRose;
+      case WeddingThemeType.velvetLavender:
+        return velvetLavender;
     }
   }
 }

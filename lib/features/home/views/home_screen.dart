@@ -94,15 +94,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     // Watch theme and language changes to trigger full UI rebuild
-    ref.watch(weddingThemeStateProvider);
+    final currentTheme = ref.watch(weddingThemeStateProvider);
     final currentLang = ref.watch(languageProvider);
     final config = WeddingConfigRepository.getConfig(currentLang);
 
     return Scaffold(
       body: Stack(
         children: [
-          SingleChildScrollView(
-            controller: _scrollController,
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 550),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, animation) {
+              return FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 0.97, end: 1.0).animate(animation),
+                  child: child,
+                ),
+              );
+            },
+            child: SingleChildScrollView(
+              key: ValueKey('${currentTheme.name}_${currentLang.name}'),
+              controller: _scrollController,
             child: Column(
               children: [
                 const SizedBox(height: 70),
@@ -143,6 +157,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onNavigateToSection: _scrollToSection,
                 ),
               ],
+            ),
             ),
           ),
           Positioned(

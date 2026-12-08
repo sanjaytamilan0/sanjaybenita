@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/wedding_theme_palette.dart';
 
 class FadeSlideEntrance extends StatefulWidget {
   final Widget child;
@@ -31,17 +33,44 @@ class _FadeSlideEntranceState extends State<FadeSlideEntrance>
     super.initState();
     _controller = AnimationController(vsync: this, duration: widget.duration);
 
+    final themeType = AppColors.currentThemeType;
+    final Curve activeCurve;
+    final Offset activeOffset;
+
+    switch (themeType) {
+      case WeddingThemeType.velvetLavender:
+        activeCurve = Curves.easeOutBack;
+        activeOffset = const Offset(0, 0.22);
+        break;
+      case WeddingThemeType.sapphirePeacock:
+        activeCurve = Curves.easeOutQuart;
+        activeOffset = const Offset(-0.12, 0.05);
+        break;
+      case WeddingThemeType.emeraldGarden:
+        activeCurve = Curves.easeInOutCubic;
+        activeOffset = const Offset(0.10, 0.08);
+        break;
+      case WeddingThemeType.blushRoseGold:
+        activeCurve = Curves.easeOutSine;
+        activeOffset = const Offset(0, 0.10);
+        break;
+      case WeddingThemeType.royalMaroonGold:
+        activeCurve = Curves.easeOutCubic;
+        activeOffset = widget.offset;
+        break;
+    }
+
     _fadeAnimation = CurvedAnimation(
       parent: _controller,
-      curve: Curves.easeOutCubic,
+      curve: Curves.easeOut,
     );
 
     _slideAnimation = Tween<Offset>(
-      begin: widget.offset,
+      begin: activeOffset,
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _controller,
-      curve: Curves.easeOutCubic,
+      curve: activeCurve,
     ));
 
     if (widget.delay == Duration.zero) {

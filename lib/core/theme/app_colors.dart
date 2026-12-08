@@ -3,10 +3,14 @@ import 'wedding_theme_palette.dart';
 
 class AppColors {
   static WeddingThemeColors _current = WeddingThemeColors.royalMaroon;
+  static WeddingThemeType _currentType = WeddingThemeType.royalMaroonGold;
 
-  static void applyTheme(WeddingThemeColors colors) {
+  static void applyTheme(WeddingThemeColors colors, [WeddingThemeType? type]) {
     _current = colors;
+    if (type != null) _currentType = type;
   }
+
+  static WeddingThemeType get currentThemeType => _currentType;
 
   static Color get primaryMaroon => _current.primary;
   static Color get antiqueGold => _current.secondary;

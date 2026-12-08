@@ -9,11 +9,11 @@ final weddingThemeStateProvider =
 
 class WeddingThemeNotifier extends StateNotifier<WeddingThemeType> {
   WeddingThemeNotifier() : super(WeddingThemeType.royalMaroonGold) {
-    AppColors.applyTheme(WeddingThemeColors.fromType(state));
+    AppColors.applyTheme(WeddingThemeColors.fromType(state), state);
   }
 
   void setTheme(WeddingThemeType theme) {
     state = theme;
-    AppColors.applyTheme(WeddingThemeColors.fromType(theme));
+    AppColors.applyTheme(WeddingThemeColors.fromType(theme), theme);
   }
 }
