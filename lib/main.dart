@@ -19,7 +19,7 @@ class SanjayAndBenitaWeddingApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeType = ref.watch(weddingThemeStateProvider);
+    final themeType = ref.watch(weddingThemeStateProvider).themeType;
     final themePalette = WeddingThemeColors.fromType(themeType);
 
     return MaterialApp(

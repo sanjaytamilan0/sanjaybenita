@@ -18,7 +18,7 @@ class ThemeSelectorDialog extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final currentTheme = ref.watch(weddingThemeStateProvider);
+    final currentTheme = ref.watch(weddingThemeStateProvider).themeType;
 
     final themes = [
       WeddingThemeType.royalMaroonGold,
