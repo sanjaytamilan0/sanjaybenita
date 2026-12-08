@@ -21,52 +21,54 @@ class JourneyFilmSlider extends StatefulWidget {
 
 class _JourneyFilmSliderState extends State<JourneyFilmSlider>
     with SingleTickerProviderStateMixin {
-  late final ScrollController _scrollController;
-  Timer? _scrollTimer;
+  late final PageController _pageController;
   late final AnimationController _kenBurnsController;
+  Timer? _autoPlayTimer;
+  double _currentPage = 1000.0;
   bool _isPaused = false;
-
-  // Duplicate list for seamless infinite film loop
-  List<GalleryItem> get _loopItems =>
-      widget.items.isEmpty ? [] : [...widget.items, ...widget.items];
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
+    final initialPage = widget.items.isEmpty ? 0 : widget.items.length * 100;
+    _currentPage = initialPage.toDouble();
+    _pageController = PageController(
+      initialPage: initialPage,
+      viewportFraction: 0.42,
+    )..addListener(() {
+        if (mounted && _pageController.hasClients) {
+          setState(() {
+            _currentPage = _pageController.page ?? _currentPage;
+          });
+        }
+      });
+
     _kenBurnsController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 6),
+      duration: const Duration(seconds: 5),
     )..repeat(reverse: true);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _startAutoScroll();
+      _startAutoPlay();
     });
   }
 
-  void _startAutoScroll() {
-    _scrollTimer?.cancel();
-    _scrollTimer = Timer.periodic(const Duration(milliseconds: 30), (_) {
-      if (!mounted || _isPaused || !_scrollController.hasClients) return;
-      final maxScroll = _scrollController.position.maxScrollExtent;
-      if (maxScroll <= 0) return;
-
-      final halfScroll = maxScroll / 2;
-      final nextOffset = _scrollController.offset + 1.1;
-
-      if (nextOffset >= halfScroll) {
-        // Seamlessly jump back to start of duplicated strip
-        _scrollController.jumpTo(nextOffset - halfScroll);
-      } else {
-        _scrollController.jumpTo(nextOffset);
-      }
+  void _startAutoPlay() {
+    _autoPlayTimer?.cancel();
+    _autoPlayTimer = Timer.periodic(const Duration(milliseconds: 2400), (_) {
+      if (!mounted || _isPaused || !_pageController.hasClients) return;
+      if (widget.items.isEmpty) return;
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 1100),
+        curve: Curves.easeInOutCubic,
+      );
     });
   }
 
   @override
   void dispose() {
-    _scrollTimer?.cancel();
-    _scrollController.dispose();
+    _autoPlayTimer?.cancel();
+    _pageController.dispose();
     _kenBurnsController.dispose();
     super.dispose();
   }
@@ -76,12 +78,11 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
     if (widget.items.isEmpty) return const SizedBox.shrink();
 
     final isMobile = ResponsiveLayout.isMobile(context);
-    final frameWidth = isMobile ? 220.0 : 280.0;
-    final frameHeight = isMobile ? 165.0 : 210.0;
+    final carouselHeight = isMobile ? 270.0 : 340.0;
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 48),
+      padding: const EdgeInsets.symmetric(vertical: 56),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -95,7 +96,7 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
       ),
       child: Column(
         children: [
-          // Romantic Film Header
+          // Romantic 3D Film Header
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
@@ -103,13 +104,13 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.movie_filter_rounded,
+                    Icon(Icons.auto_awesome_rounded,
                         color: AppColors.antiqueGold, size: 22),
                     const SizedBox(width: 8),
                     Text(
                       widget.isTamil
-                          ? 'அன்பின் பயணத் திரைப்படம்'
-                          : 'OUR JOURNEY FILM',
+                          ? '3D அன்பின் பயணத் திரைப்படம்'
+                          : 'OUR 3D JOURNEY FILM',
                       style: GoogleFonts.cinzel(
                         fontSize: isMobile ? 14 : 18,
                         fontWeight: FontWeight.bold,
@@ -125,8 +126,8 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
                 const SizedBox(height: 6),
                 Text(
                   widget.isTamil
-                      ? 'உண்மையான அன்பும் மகிழ்ச்சியான தருணங்களும் — தானாக ஓடும் நினைவுச் சுருள்'
-                      : 'True Love & Happy Moments — Continuous Memory Reel',
+                      ? 'உண்மையான அன்பும் மகிழ்ச்சியான தருணங்களும் — 3D நினைவுச் சுருள்'
+                      : 'True Love & Happy Moments — 3D Continuous Memory Reel',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: isMobile ? 14 : 17,
@@ -137,9 +138,9 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
               ],
             ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 28),
 
-          // Cinema Film Strip Container
+          // 3D Perspective Coverflow Carousel
           MouseRegion(
             onEnter: (_) => _isPaused = true,
             onExit: (_) => _isPaused = false,
@@ -147,53 +148,40 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
               onTapDown: (_) => _isPaused = true,
               onTapUp: (_) => _isPaused = false,
               onTapCancel: () => _isPaused = false,
-              child: Container(
+              child: SizedBox(
+                height: carouselHeight,
                 width: double.infinity,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1A0F12),
-                  border: Border.symmetric(
-                    horizontal: BorderSide(
-                      color: AppColors.antiqueGold,
-                      width: 2.0,
-                    ),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.25),
-                      blurRadius: 18,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    // Top Film Sprocket Holes
-                    _buildSprocketRow(),
-                    const SizedBox(height: 6),
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemBuilder: (context, index) {
+                    final item = widget.items[index % widget.items.length];
+                    final diff = (index - _currentPage);
+                    final absDiff = diff.abs().clamp(0.0, 2.0);
 
-                    // Auto-scrolling Film Frames
-                    SizedBox(
-                      height: frameHeight + 34,
-                      child: ListView.builder(
-                        controller: _scrollController,
-                        scrollDirection: Axis.horizontal,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: _loopItems.length,
-                        itemBuilder: (context, index) {
-                          final item = _loopItems[index];
-                          return _buildFilmFrame(
+                    // 3D Coverflow math: center card pops forward, side cards tilt in 3D
+                    final scale = (1.0 - (absDiff * 0.18)).clamp(0.72, 1.0);
+                    final rotateY = (diff * 0.42).clamp(-0.65, 0.65);
+                    final opacity = (1.0 - (absDiff * 0.25)).clamp(0.45, 1.0);
+                    final isCenter = absDiff < 0.35;
+
+                    return Center(
+                      child: Opacity(
+                        opacity: opacity,
+                        child: Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()
+                            ..setEntry(3, 2, 0.0014)
+                            ..rotateY(rotateY)
+                            ..scaleByDouble(scale, scale, 1.0, 1.0),
+                          child: _build3DCard(
                             item: item,
-                            width: frameWidth,
-                            height: frameHeight,
-                          );
-                        },
+                            isCenter: isCenter,
+                            isMobile: isMobile,
+                          ),
+                        ),
                       ),
-                    ),
-
-                    const SizedBox(height: 6),
-                    // Bottom Film Sprocket Holes
-                    _buildSprocketRow(),
-                  ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -203,113 +191,118 @@ class _JourneyFilmSliderState extends State<JourneyFilmSlider>
     );
   }
 
-  Widget _buildSprocketRow() {
-    return Container(
-      height: 16,
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      color: const Color(0xFF12090B),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final count = (constraints.maxWidth / 28).floor().clamp(10, 80);
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(
-              count,
-              (_) => Container(
-                width: 12,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: AppColors.antiqueGold.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildFilmFrame({
+  Widget _build3DCard({
     required GalleryItem item,
-    required double width,
-    required double height,
+    required bool isCenter,
+    required bool isMobile,
   }) {
+    final cardWidth = isMobile ? 220.0 : 300.0;
+    final cardHeight = isMobile ? 235.0 : 295.0;
+
     return Container(
-      width: width,
-      margin: const EdgeInsets.symmetric(horizontal: 8),
-      child: Column(
+      width: cardWidth,
+      height: cardHeight,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isCenter
+              ? AppColors.antiqueGold
+              : AppColors.antiqueGold.withValues(alpha: 0.45),
+          width: isCenter ? 2.5 : 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: isCenter
+                ? AppColors.primaryMaroon.withValues(alpha: 0.32)
+                : Colors.black.withValues(alpha: 0.18),
+            blurRadius: isCenter ? 24 : 12,
+            offset: Offset(0, isCenter ? 12 : 6),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          Container(
-            width: width,
-            height: height,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: AppColors.antiqueGold.withValues(alpha: 0.65),
-                width: 1.5,
+          AnimatedBuilder(
+            animation: _kenBurnsController,
+            builder: (context, child) {
+              final zoom = isCenter ? (1.0 + _kenBurnsController.value * 0.06) : 1.0;
+              return Transform.scale(scale: zoom, child: child);
+            },
+            child: Image.asset(
+              item.assetPath ?? 'assets/images/couple.jpg',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+              errorBuilder: (context, error, stackTrace) => Container(
+                color: AppColors.surfaceCream,
+                child: Icon(Icons.favorite, color: AppColors.antiqueGold),
               ),
             ),
-            clipBehavior: Clip.antiAlias,
-            child: Stack(
-              fit: StackFit.expand,
+          ),
+          // Warm romantic gradient overlay
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withValues(alpha: isCenter ? 0.65 : 0.45),
+                ],
+                stops: const [0.55, 1.0],
+              ),
+            ),
+          ),
+          // Heart badge
+          Positioned(
+            top: 12,
+            right: 12,
+            child: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.35),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.favorite_rounded,
+                color: isCenter ? AppColors.antiqueGoldLight : Colors.white70,
+                size: 16,
+              ),
+            ),
+          ),
+          // Caption
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 14,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                AnimatedBuilder(
-                  animation: _kenBurnsController,
-                  builder: (context, child) {
-                    final scale = 1.0 + (_kenBurnsController.value * 0.08);
-                    return Transform.scale(
-                      scale: scale,
-                      child: child,
-                    );
-                  },
-                  child: Image.asset(
-                    item.assetPath ?? 'assets/images/couple.jpg',
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      color: AppColors.surfaceCream,
-                      child: Icon(Icons.favorite, color: AppColors.antiqueGold),
-                    ),
+                Text(
+                  item.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.cinzel(
+                    fontSize: isMobile ? 13 : 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    letterSpacing: 0.8,
                   ),
                 ),
-                // Warm cinema vignette overlay
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.45),
-                      ],
-                      stops: const [0.55, 1.0],
-                    ),
-                  ),
-                ),
-                // Floating heart badge
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Icon(
-                    Icons.favorite,
+                const SizedBox(height: 2),
+                Text(
+                  item.caption,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.cormorantGaramond(
+                    fontSize: isMobile ? 12 : 13,
+                    fontStyle: FontStyle.italic,
                     color: Colors.white.withValues(alpha: 0.85),
-                    size: 16,
                   ),
                 ),
               ],
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            item.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.cormorantGaramond(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppColors.antiqueGoldLight,
-              letterSpacing: 0.6,
             ),
           ),
         ],
