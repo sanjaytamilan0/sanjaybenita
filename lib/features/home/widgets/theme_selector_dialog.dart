@@ -25,6 +25,7 @@ class ThemeSelectorDialog extends ConsumerWidget {
       WeddingThemeType.emeraldGarden,
       WeddingThemeType.sapphirePeacock,
       WeddingThemeType.blushRoseGold,
+      WeddingThemeType.velvetLavender,
     ];
 
     return Dialog(
